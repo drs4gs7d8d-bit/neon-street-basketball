@@ -13,7 +13,8 @@
   p{margin:0}
   button,input{font-size:18px;border-radius:12px;border:2px solid #8a5cff;background:#1a1036;color:#fff;padding:10px 20px}
   input{width:8em;text-align:center;user-select:text;-webkit-user-select:text}
-  #buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  #buttons,.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+  #buttons{flex-direction:column}
   #stick{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:20px;width:130px;height:130px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff44;display:flex;align-items:center;justify-content:center;touch-action:none}
   #stick div{width:56px;height:56px;border-radius:50%;background:#ffffff66;pointer-events:none}
   #actions{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:12px;display:grid;grid-template-columns:repeat(3,62px);gap:8px}
@@ -35,9 +36,12 @@
 <div id="menu" class="screen">
   <h1>霓虹街头篮球</h1>
   <div id="buttons">
+    <div class="row">一个人玩：<button data-level="easy">简单</button><button data-level="normal">普通</button><button data-level="hard">困难</button></div>
+    <div class="row">和朋友：
     <button id="create">创建房间</button>
     <input id="code" inputmode="numeric" maxlength="4" placeholder="房间号">
     <button id="join">加入房间</button>
+    </div>
   </div>
   <p id="status">一人开房，另一人输入房间号</p>
   <button id="share" hidden>发链接给朋友</button>
