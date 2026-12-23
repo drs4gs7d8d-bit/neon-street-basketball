@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>霓虹街头篮球</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#05030f;color:#fff;font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  [hidden]{display:none!important}
+  canvas{width:100%;height:100%;display:block}
+  .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#0b0624ee;text-align:center;padding:12px}
+  h1{margin:0;color:#00e5ff;text-shadow:0 0 20px #00e5ff}
+  p{margin:0}
+  button,input{font-size:18px;border-radius:12px;border:2px solid #8a5cff;background:#1a1036;color:#fff;padding:10px 20px}
+  input{width:8em;text-align:center;user-select:text;-webkit-user-select:text}
+  #buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  #stick{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:20px;width:130px;height:130px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff44;display:flex;align-items:center;justify-content:center;touch-action:none}
+  #stick div{width:56px;height:56px;border-radius:50%;background:#ffffff66;pointer-events:none}
+  #actions{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:12px;display:grid;grid-template-columns:repeat(3,62px);gap:8px}
+  #actions button{width:62px;height:62px;border-radius:50%;padding:0;font-size:16px;background:#1a1036aa;touch-action:none}
+  #actions button.on{background:#8a5cff}
+  #rotate{display:none}
+  @media (orientation:portrait){#rotate{display:flex;z-index:9}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="pad" hidden>
+  <div id="stick"><div></div></div>
+  <div id="actions">
+    <span></span><button data-key="block">盖帽</button><button data-key="steal">抢断</button>
+    <button data-key="sprint">冲刺</button><button data-key="cross">变向</button><button data-key="shoot">投篮</button>
+  </div>
+</div>
+<div id="menu" class="screen">
+  <h1>霓虹街头篮球</h1>
+  <div id="buttons">
+    <button id="create">创建房间</button>
+    <input id="code" inputmode="numeric" maxlength="4" placeholder="房间号">
+    <button id="join">加入房间</button>
+  </div>
+  <p id="status">一人开房，另一人输入房间号</p>
+  <button id="share" hidden>发链接给朋友</button>
+  <p><small>按住“投篮”蓄力，在绿色区间松开必进 · 靠近篮筐按一下扣篮<br>对方出手时按“盖帽” · 球落地瞬间按“抢断”</small></p>
+</div>
+<div id="end" class="screen" hidden>
+  <h1 id="title"></h1>
+  <button id="again">再来一局</button>
+  <button onclick="location.href=location.pathname">回到首页</button>
+</div>
+<div id="rotate" class="screen"><h1>请把手机横过来</h1></div>
+<script src="vendor/peerjs.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
